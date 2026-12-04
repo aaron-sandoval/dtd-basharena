@@ -1,6 +1,8 @@
 # Defer to Decompose (DTD) AI Control Protocols in BashArena
 
-Code and data for the paper *Clearing Context Is Ineffective Against Practiced AI Attackers*.
+Code and data for the paper [*Clearing Context Is Ineffective Against Practiced AI Attackers*](https://zenodo.org/records/24797863).
+
+Project page: https://aaron-sandoval.github.io/dtd-basharena/
 
 The paper introduces *defer to decompose* (DTD) control protocols: when an untrusted agent
 proposes an action a trusted monitor finds suspicious, the agent is terminated, and a new agent
