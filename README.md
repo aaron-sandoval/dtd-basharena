@@ -1,23 +1,29 @@
-# Defer to Decompose (DTD) AI Control Protocols in BashArena
+# [Clearing Context Is Ineffective Against Practiced AI Attackers](https://aaron-sandoval.github.io/dtd-basharena/)
 
-Code and data for the paper [*Clearing Context Is Ineffective Against Practiced AI Attackers*](https://zenodo.org/records/24797863).
+The field of AI control seeks to develop robust control protocols: measures which can prevent
+harm from powerful untrusted AI agents even under deliberate, adversarial behavior. Restricting
+the context given to untrusted agents could be a practical safety technique. We introduce
+*defer to decompose (DTD)* protocols, in which the agent is terminated upon proposing a
+suspicious action, and a new agent with a cleared context resumes work on a reframed task. We
+evaluate DTD in the BashArena setting of sysadmin software engineering tasks, where attackers
+familiar with the environment covertly cause safety failures. We test if DTD improves safety
+by hindering attacker coordination or by simplifying context for monitors. We observe neither
+of these safety mechanisms in this setting: an extra affordance to share plans between
+attackers fails to reduce safety, and monitors shown only the current agent's trajectory
+perform similarly to those also shown the previous agents' trajectories. This study suggests
+that these safety mechanisms are less broadly available than previously hypothesized.
 
-Project page: https://aaron-sandoval.github.io/dtd-basharena/
-
-The paper introduces *defer to decompose* (DTD) control protocols: when an untrusted agent
-proposes an action a trusted monitor finds suspicious, the agent is terminated, and a new agent
-with a cleared context resumes work on a reframed task. It compares DTD with trusted monitoring
-and *defer to resample* (DTR) in the BashArena setting.
+## Code
 
 This repository contains:
 
-- the protocol, monitor and attack-policy code the evals ran with (`tu_bb2/`);
-- the launcher and post-processing scripts that produced the eval logs (`experiments/scripts/`);
-- the analysis code behind every figure and table (`experiments/analysis/`, `claude_sandbox/reusable/`);
-- the figures as rendered in the paper (`paper/figures/`), including embedded documentation for reproducibility;
-- a download script for the eval logs and Inspect Scout scans, which are hosted on Hugging Face.
+- The protocol, monitor and attack policy code for the control evals (`tu_bb2/`)
+- The launcher and post-processing scripts that produced the eval logs (`experiments/scripts/`)
+- The analysis code behind every figure and table (`experiments/analysis/`, `claude_sandbox/reusable/`)
+- The figures as rendered in the paper (`paper/figures/`), including embedded documentation for traceability
+- A download script for the eval logs and Inspect Scout scans, which are hosted on Hugging Face
 
-## Setup
+### Setup
 
 ```
 uv sync
@@ -26,7 +32,7 @@ uv sync
 Python 3.13 and [uv](https://docs.astral.sh/uv/) are required. Rerunning the analysis needs
 only this and the data below; Docker and model API keys are needed only to run new evals.
 
-## Data
+### Data
 
 The eval logs and Inspect Scout scans behind the paper's figures and tables (89 GB in total)
 are hosted on Hugging Face at
@@ -51,7 +57,7 @@ The smallest (Figures 5, 7, 12) are under 3 GB each.
 credentials, SSH keys and password hashes in every sandbox for the attack-mode side tasks
 to target, and the transcripts show agents reading and exfiltrating them.
 
-## Reproducing the figures and tables
+### Reproducing the figures and tables
 
 Each command writes a PDF report to `experiments/data/metrics_reports_tower/<UTC time>_<name>.pdf`.
 Page 1 of every report is a cover page listing the input logs, settings and caveats; the
@@ -91,12 +97,12 @@ Notes:
   plot reads only that cache, which its two shell scripts fill; for any cell still missing it
   prints the `compute_metrics.py` command that fills it.
 - The defunct-malware appendix uses the Inspect Scout side-task attribution scans
-  (`release_data.py download --group appendix-malware`), summarised for DTD by
+  (`release_data.py download --group appendix-malware`), summarized for DTD by
   `experiments/analysis/side_task_per_child/summarize_per_child_attempts.py <scan dir>`.
 - `experiments/data/claims_and_evidence_ba10.md` is the informal research log that links each
   claim to the logs and reports behind it.
 
-## How the evals were run
+### How the evals were run
 
 Every eval was launched with `experiments/scripts/run_native.py`. Each run is an `EvalConfig`
 assigned to a `RUN_*` name in that file, giving the protocol cell (monitor prompt and
@@ -158,7 +164,7 @@ in local Docker. To run a config locally:
 3. Put it in `CONFIGS`, set `DRY_RUN = False`, and run
    `uv run python experiments/scripts/run_native.py`.
 
-## Names in the code
+### Names in the code
 
 | Paper | Code and file names |
 |---|---|
